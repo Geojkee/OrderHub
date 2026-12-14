@@ -3,8 +3,10 @@ package com.dwtd.orderhub.order;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -31,6 +33,10 @@ public class Order {
     @Enumerated(EnumType.STRING)
     private OrderStatus status;
 
+    @Column(name = "order_number", nullable = false, unique = true)
+    private String orderNumber;
+
+    @Column(name = "created_at")
     private Instant createAt;
 
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
@@ -41,5 +47,6 @@ public class Order {
         this.status = OrderStatus.CREATED;
         this.createAt = Instant.now();
         this.items.addAll(items);
+        this.orderNumber = UUID.randomUUID().toString();
     }
 }
